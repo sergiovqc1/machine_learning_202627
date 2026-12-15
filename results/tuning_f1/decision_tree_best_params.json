@@ -1,0 +1,6 @@
+{
+    "model__ccp_alpha": 0.0,
+    "model__criterion": "gini",
+    "model__max_depth": 4,
+    "model__min_samples_leaf": 50
+}

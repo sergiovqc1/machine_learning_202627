@@ -1,0 +1,8 @@
+{
+    "model__class_weight": null,
+    "model__max_depth": 24,
+    "model__max_features": "sqrt",
+    "model__max_samples": 0.85,
+    "model__min_samples_leaf": 20,
+    "model__n_estimators": 500
+}
