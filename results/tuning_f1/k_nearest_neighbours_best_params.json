@@ -1,5 +1,5 @@
 {
-    "model__n_neighbors": 75,
-    "model__p": 2,
+    "model__n_neighbors": 51,
+    "model__p": 1,
     "model__weights": "distance"
 }

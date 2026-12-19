@@ -3,6 +3,6 @@
     "model__max_depth": null,
     "model__max_features": "sqrt",
     "model__max_samples": 0.85,
-    "model__min_samples_leaf": 10,
-    "model__n_estimators": 250
+    "model__min_samples_leaf": 80,
+    "model__n_estimators": 750
 }

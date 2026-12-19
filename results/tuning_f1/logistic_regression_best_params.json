@@ -1,5 +1,5 @@
 {
-    "model__C": 0.01,
+    "model__C": 0.003,
     "model__class_weight": null,
     "model__l1_ratio": 0,
     "model__solver": "liblinear"
