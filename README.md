@@ -66,6 +66,7 @@ Select **Run > Run All Cells**.
 - **Folder structure:** keep it unchanged, because the notebook reads and writes files by relative path.
 - **Hyperparameter searches:** these are slow, so their saved results are loaded from `results/tuning_f1/`. A search only runs again if its `.csv` file there is missing. Delete that file to repeat it.
 - **Submission files:** the notebook overwrites `submissions/Submission.csv`. It never overwrites the numbered Kaggle file (`ML_Group_25_Version12.csv`), and stops with an error if the new predictions differ from it.
+- **Small differences between computers:** tree-based models can score slightly differently on Windows and macOS, even with the same package versions. The notebook checks its results against the saved searches and accepts small differences.
 
 ## Repository structure
 
@@ -83,7 +84,7 @@ environment.yml     Conda environment
 |---|---|
 | `conda` is not recognised on Windows | Use Anaconda Prompt, or run `conda init powershell` once and reopen PowerShell. |
 | `EnvironmentFileNotFound` | Change into the folder that contains `environment.yml`. |
-| The environment already exists | Run `conda env update -f environment.yml --prune`. |
+| The environment already exists | Close Jupyter and VS Code, run `conda env remove -n machine_learning_project`, then create it again (step 3). |
 | Imports fail in Jupyter | Stop Jupyter, activate `machine_learning_project` and start Jupyter again. |
 | A data file is not found | Check that the notebook is still in `notebooks/` and the data in `data/`. |
-| `ML_Group_25_Version12.csv already exists with different predictions` | The model or data changed. Increase `KAGGLE_VERSION` in Section 5.3 to save a new file. |
+| `ML_Group_25_Version12.csv already exists with different predictions` | The model or data changed, or the notebook ran on a different type of computer. Increase `KAGGLE_VERSION` in Section 5.3 to save a new file. |
