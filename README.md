@@ -1,53 +1,50 @@
-`# DSAA Machine Learning Practicals
+# 90-Day Repeat Purchase Prediction – Group 25
 
-This repository contains the notebooks and supporting files used in the DSAA
-Machine Learning practical classes. Unsolved notebooks are available under
-`notebooks/`. A solved notebook is added under `solutions/` after the
-corresponding practical class.
+Machine Learning project 2026/27, NOVA IMS. The goal is to predict whether a customer of a distributor will buy again within 90 days of a purchase, so that retention efforts go to the customers least likely to return.
 
-## Available materials
+The main deliverable is [`notebooks/Notebook_Group25_final.ipynb`](notebooks/Notebook_Group25_final.ipynb).
 
-| Week | Topic | Unsolved notebook | Solution |
-|---:|---|---|---|
-| Week 1 | What is supervised machine learning? | [Open](notebooks/week_01/week_01_supervised_ml_and_environment.ipynb) | [Open](solutions/week_01/week_01_supervised_ml_and_environment_solution.ipynb) |
-| Week 2 | The machine-learning process | [Open](notebooks/week_02/week_02_ml_pipeline.ipynb) | [Open](solutions/week_02/week_02_ml_pipeline_solution.ipynb) |
-| Week 3 | Deepening exploration: quality, missing values and outliers | [Open](notebooks/week_03/week_03_deepen_exploration.ipynb) | [Open](solutions/week_03/week_03_deepen_exploration_solution.ipynb) |
-| Week 3 | Deepening exploration: a price, not a class | [Open](notebooks/week_03/week_03_deepen_exploration_regression.ipynb) | [Open](solutions/week_03/week_03_deepen_exploration_regression_solution.ipynb) |
-| Week 4 | Feature work and dimensionality reduction before selection | [Open](notebooks/week_04/week_04_feature_work_classification.ipynb) | Not yet released |
-| Week 4 | Feature work on a regression target | [Open](notebooks/week_04/week_04_feature_work_regression.ipynb) | Not yet released |
-| Week 5 | Performance measures | [Open](notebooks/week_05/week_05_performance_measures.ipynb) | Not yet released |
-| Week 5 | Model selection | [Open](notebooks/week_05/week_05_model_selection.ipynb) | Not yet released |
+**Group members:** Eduardo Duarte, Sergio Vidal-Quadras and Denmark Musica.
 
-Solutions are separate files, so an update will not replace the notebook in
-which you have been working.
+## What the notebook does
 
-## Set up the course environment
+1. **Explores the data:** 6,534 labelled purchases from 610 customers, a customer table, and 986 later purchases to predict.
+2. **Cleans and prepares it:** sets impossible values to missing, rebuilds 727 missing values from mathematical relationships between columns, and adds behavioural and regional features.
+3. **Validates in time order:** the newest 20% of dated purchases are a holdout, and model choices use five expanding folds. A 90-day purge before each validation period prevents overlapping target windows.
+4. **Selects features:** a 3-of-4 vote (statistical relevance, Lasso, RFE and Random Forest importance) is fitted only on the training data of each split.
+5. **Compares and tunes models:** Logistic Regression, Decision Tree, KNN, Random Forest and Gradient Boosting, each with its own decision threshold, plus 108 soft-voting ensembles.
+6. **Analyses the final model:** holdout evaluation, ablation study, error analysis and usefulness for retention.
+7. **Creates the Kaggle submission:** refits the final model on all 6,469 dated purchases and predicts the test set.
 
-Complete this setup once on the computer you will use for the practicals.
+## Results
+
+The final model is a **Random Forest** with 750 trees, a maximum depth of 24, at least 10 purchases per leaf and a decision threshold of 0.43. The final fit keeps 18 of the 47 candidate features.
+
+| | F1 | ROC-AUC | F1 of always predicting "repeat" |
+|---|---:|---:|---:|
+| Cross-validation (out-of-fold) | 0.752 | 0.783 | 0.712 |
+| Holdout | 0.803 | 0.813 | 0.753 |
+
+- **Usefulness for retention:** the 30% of holdout purchases with the lowest predicted probability contain 54% of all non-repeat cases.
+- **Main limitation:** the model finds only about half of the non-repeat cases (52% on the holdout). It mostly misses customers with a long purchase history who stop buying.
+- **Ensembles:** the best one scored 0.756 out-of-fold, but needs five models. We kept the single Random Forest because it is simpler.
+
+## Set up the environment
 
 ### 1. Install Conda
 
-Install [Miniconda or Anaconda](https://www.anaconda.com/download). On Windows,
-open Anaconda Prompt after installation. On macOS or Linux, open a terminal.
-
-Check that Conda is available:
+Install [Miniconda or Anaconda](https://www.anaconda.com/download). Use Anaconda Prompt on Windows, or a terminal on macOS and Linux, and check that it works:
 
 ```text
 conda --version
 ```
 
-### 2. Download the repository
-
-For the simplest start, select **Code**, then **Download ZIP** on the repository
-page and extract the archive. To receive later notebooks and solutions more
-easily, clone the repository with GitHub Desktop or Git:
+### 2. Get the repository
 
 ```text
-git clone https://github.com/RicardoSantos0/ML_DSAA_Practicals.git
-cd ML_DSAA_Practicals
+git clone https://github.com/sergiovqc1/machine_learning_202627.git
+cd machine_learning_202627
 ```
-
-Run the remaining commands from the folder containing `environment.yml`.
 
 ### 3. Create and activate the environment
 
@@ -56,59 +53,37 @@ conda env create -f environment.yml
 conda activate machine_learning_project
 ```
 
-If the environment already exists and `environment.yml` has changed, update it:
+This installs Python 3.12 and the package versions used in the notebook.
+
+### 4. Run the notebook
 
 ```text
-conda env update -f environment.yml --prune
+jupyter notebook notebooks/Notebook_Group25_final.ipynb
 ```
 
-### 4. Start Jupyter Notebook
+Select **Run > Run All Cells**.
 
-```text
-jupyter notebook
-```
-
-Open the notebook for the current week under `notebooks/`. Keep the repository
-folder structure unchanged because the notebooks load files from `data/`,
-`logs/` and `assets/` by relative path.
-
-Week 3 cleans the raw datasets, writing the cleaned files to `data/interim/` and
-its cleaning logs to `logs/`, and later weeks read both. Copies of those files
-are supplied, so each week runs on its own; running Week 3 replaces them.
-
-## Get new notebooks and solutions
-
-If you cloned the repository, close any running notebooks and pull the latest
-version:
-
-```text
-git pull
-```
-
-GitHub Desktop users can select **Fetch origin** and then **Pull origin**.
-Students using ZIP downloads should download and extract a fresh copy.
+- **Folder structure:** keep it unchanged, because the notebook reads and writes files by relative path.
+- **Hyperparameter searches:** these are slow, so their saved results are loaded from `results/tuning_f1/`. A search only runs again if its `.csv` file there is missing. Delete that file to repeat it.
+- **Submission files:** the notebook overwrites `submissions/Submission.csv`. It never overwrites the numbered Kaggle file (`ML_Group_25_Version12.csv`), and stops with an error if the new predictions differ from it.
 
 ## Repository structure
 
 ```text
-notebooks/      Unsolved practical notebooks
-solutions/      Solutions released after each practical
-data/           Data opened by the notebooks
-logs/           Cleaning logs that later notebooks read
-assets/         Diagrams used by the notebooks
-project/        Course project materials
-environment.yml Conda environment specification
+data/               Train, test, customer table and sample submission
+notebooks/          Final notebook, and an earlier version (Notebook_Group25_updated.ipynb)
+results/tuning_f1/  Saved hyperparameter search results used by the final notebook
+submissions/        Submission.csv (final model), numbered Kaggle files, model_*.csv, experimental/ and tuned/
+environment.yml     Conda environment
 ```
 
-## Common setup problems
+## Common problems
 
-| Problem | Resolution |
+| Problem | Solution |
 |---|---|
 | `conda` is not recognised on Windows | Use Anaconda Prompt, or run `conda init powershell` once and reopen PowerShell. |
-| `EnvironmentFileNotFound` appears | Change into the repository folder that contains `environment.yml`. |
+| `EnvironmentFileNotFound` | Change into the folder that contains `environment.yml`. |
 | The environment already exists | Run `conda env update -f environment.yml --prune`. |
-| Imports fail in Jupyter | Stop Jupyter, activate `machine_learning`, and start Jupyter again. |
-| A notebook cannot find a data or image file | Start Jupyter from the repository root and keep the supplied folder structure unchanged. |
-
-If a notebook still fails after these checks, record the complete error message
-and ask an instructor for help.
+| Imports fail in Jupyter | Stop Jupyter, activate `machine_learning_project` and start Jupyter again. |
+| A data file is not found | Check that the notebook is still in `notebooks/` and the data in `data/`. |
+| `ML_Group_25_Version12.csv already exists with different predictions` | The model or data changed. Increase `KAGGLE_VERSION` in Section 5.3 to save a new file. |
