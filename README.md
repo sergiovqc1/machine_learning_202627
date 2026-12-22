@@ -25,7 +25,7 @@ The final model is a **Random Forest** with 750 trees, a maximum depth of 24, at
 | Cross-validation (out-of-fold) | 0.752 | 0.783 | 0.712 |
 | Holdout | 0.803 | 0.813 | 0.753 |
 
-- **Usefulness for retention:** the 30% of holdout purchases with the lowest predicted probability contain 54% of all non-repeat cases.
+- **Usefulness for retention:** the 30% of holdout purchases with the lowest predicted probability contain 55% of all non-repeat cases.
 - **Main limitation:** the model finds only about half of the non-repeat cases (52% on the holdout). It mostly misses customers with a long purchase history who stop buying.
 - **Ensembles:** the best one scored 0.756 out-of-fold, but needs five models. We kept the single Random Forest because it is simpler.
 
